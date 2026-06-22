@@ -33,6 +33,12 @@ class Biblioteca {
         return this.livros.find((livro) => livro.isbn === isbn);
     }
 
+    removerLivro(isbn) {
+        this.livros = this.livros.filter(
+            (livro) => livro.isbn !== isbn
+        );
+    }
+
     emprestarLivro(isbn) {
         const livro = this.buscarLivro(isbn);
 
@@ -51,12 +57,16 @@ class Biblioteca {
 
     // Programação Funcional: filter()
     listarDisponiveis() {
-        return this.livros.filter((livro) => !livro.emprestado);
+        return this.livros.filter(
+            (livro) => !livro.emprestado
+        );
     }
 
     // Programação Funcional: filter()
     listarEmprestados() {
-        return this.livros.filter((livro) => livro.emprestado);
+        return this.livros.filter(
+            (livro) => livro.emprestado
+        );
     }
 
     // Programação Funcional: reduce()
@@ -76,7 +86,7 @@ class Biblioteca {
             {
                 total: 0,
                 disponiveis: 0,
-                emprestados: 0,
+                emprestados: 0
             }
         );
     }
@@ -93,6 +103,8 @@ const inputTitulo = document.getElementById("titulo");
 const inputAutor = document.getElementById("autor");
 const inputIsbn = document.getElementById("isbn");
 
+const campoBusca = document.getElementById("campoBusca");
+
 const listaLivros = document.getElementById("listaLivros");
 const divResumo = document.getElementById("resumo");
 
@@ -101,18 +113,43 @@ const btnDisponiveis = document.getElementById("btnDisponiveis");
 const btnEmprestados = document.getElementById("btnEmprestados");
 
 let filtroAtual = "todos";
+let termoBusca = "";
+
+// =========================
+// Filtragem e busca
+// =========================
 
 function obterLivrosFiltrados() {
+    let livrosFiltrados = biblioteca.livros;
+
     if (filtroAtual === "disponiveis") {
-        return biblioteca.listarDisponiveis();
+        livrosFiltrados = biblioteca.listarDisponiveis();
     }
 
     if (filtroAtual === "emprestados") {
-        return biblioteca.listarEmprestados();
+        livrosFiltrados = biblioteca.listarEmprestados();
     }
 
-    return biblioteca.livros;
+    if (termoBusca !== "") {
+        livrosFiltrados = livrosFiltrados.filter((livro) => {
+            const titulo = livro.titulo.toLowerCase();
+            const autor = livro.autor.toLowerCase();
+            const isbn = livro.isbn.toLowerCase();
+
+            return (
+                titulo.includes(termoBusca) ||
+                autor.includes(termoBusca) ||
+                isbn.includes(termoBusca)
+            );
+        });
+    }
+
+    return livrosFiltrados;
 }
+
+// =========================
+// Renderização dos livros
+// =========================
 
 function renderizarLivros() {
     const livros = obterLivrosFiltrados();
@@ -126,33 +163,90 @@ function renderizarLivros() {
 
     livros.forEach((livro) => {
         const card = document.createElement("div");
+
         card.classList.add("livro-card");
 
-        const status = livro.emprestado ? "Emprestado" : "Disponível";
-        const textoBotao = livro.emprestado ? "Devolver" : "Emprestar";
+        if (livro.emprestado) {
+            card.classList.add("livro-emprestado");
+        } else {
+            card.classList.add("livro-disponivel");
+        }
+
+        const status = livro.emprestado
+            ? "Emprestado"
+            : "Disponível";
+
+        const textoBotao = livro.emprestado
+            ? "Devolver"
+            : "Emprestar";
 
         card.innerHTML = `
-      <h3>${livro.titulo}</h3>
-      <p><strong>Autor:</strong> ${livro.autor}</p>
-      <p><strong>ISBN:</strong> ${livro.isbn}</p>
-      <p><strong>Status:</strong> ${status}</p>
-      <button onclick="alterarStatusLivro('${livro.isbn}')">
-        ${textoBotao}
-      </button>
-    `;
+            <h3>${livro.titulo}</h3>
+
+            <p>
+                <strong>Autor:</strong>
+                ${livro.autor}
+            </p>
+
+            <p>
+                <strong>ISBN:</strong>
+                ${livro.isbn}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="status-livro">
+                    ${status}
+                </span>
+            </p>
+
+            <div class="acoes-livro">
+
+                <button
+                    type="button"
+                    onclick="alterarStatusLivro('${livro.isbn}')"
+                >
+                    ${textoBotao}
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-excluir"
+                    onclick="excluirLivro('${livro.isbn}')"
+                >
+                    Excluir
+                </button>
+
+            </div>
+        `;
 
         listaLivros.appendChild(card);
     });
 }
 
+// =========================
+// Renderização do resumo
+// =========================
+
 function renderizarResumo() {
     const resumo = biblioteca.gerarResumo();
 
     divResumo.innerHTML = `
-    <p><strong>Total de livros:</strong> ${resumo.total}</p>
-    <p><strong>Disponíveis:</strong> ${resumo.disponiveis}</p>
-    <p><strong>Emprestados:</strong> ${resumo.emprestados}</p>
-  `;
+        <p>
+            <strong>Total de livros:</strong>
+            ${resumo.total}
+        </p>
+
+        <p>
+            <strong>Disponíveis:</strong>
+            ${resumo.disponiveis}
+        </p>
+
+        <p>
+            <strong>Emprestados:</strong>
+            ${resumo.emprestados}
+        </p>
+    `;
 }
 
 function atualizarTela() {
@@ -160,10 +254,15 @@ function atualizarTela() {
     renderizarResumo();
 }
 
+// =========================
+// Empréstimo e devolução
+// =========================
+
 function alterarStatusLivro(isbn) {
     const livro = biblioteca.buscarLivro(isbn);
 
     if (!livro) {
+        alert("Livro não encontrado.");
         return;
     }
 
@@ -175,6 +274,35 @@ function alterarStatusLivro(isbn) {
 
     atualizarTela();
 }
+
+// =========================
+// Exclusão de livro
+// =========================
+
+function excluirLivro(isbn) {
+    const livro = biblioteca.buscarLivro(isbn);
+
+    if (!livro) {
+        alert("Livro não encontrado.");
+        return;
+    }
+
+    const confirmarExclusao = confirm(
+        `Deseja realmente excluir o livro "${livro.titulo}"?`
+    );
+
+    if (!confirmarExclusao) {
+        return;
+    }
+
+    biblioteca.removerLivro(isbn);
+
+    atualizarTela();
+}
+
+// =========================
+// Cadastro de livro
+// =========================
 
 formLivro.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -195,12 +323,20 @@ formLivro.addEventListener("submit", function (event) {
         return;
     }
 
-    biblioteca.cadastrarLivro(titulo, autor, isbn);
+    biblioteca.cadastrarLivro(
+        titulo,
+        autor,
+        isbn
+    );
 
     formLivro.reset();
 
     atualizarTela();
 });
+
+// =========================
+// Botões de filtro
+// =========================
 
 btnTodos.addEventListener("click", function () {
     filtroAtual = "todos";
@@ -217,4 +353,17 @@ btnEmprestados.addEventListener("click", function () {
     atualizarTela();
 });
 
+// =========================
+// Campo de busca
+// =========================
+
+campoBusca.addEventListener("input", function () {
+    termoBusca = campoBusca.value
+        .trim()
+        .toLowerCase();
+
+    atualizarTela();
+});
+
+// Carrega a tela quando o sistema é aberto
 atualizarTela();
