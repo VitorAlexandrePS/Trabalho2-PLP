@@ -1,0 +1,307 @@
+/* =========================
+   Configurações gerais
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: #2d2d2d;
+    background-color: #f3f0e8;
+}
+
+h1 {
+    max-width: 1100px;
+
+    margin: 0 auto 30px;
+    padding: 24px;
+
+    color: #ffffff;
+    text-align: center;
+
+    background-color: #4a3427;
+
+    border-radius: 12px;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: #4a3427;
+}
+
+h3 {
+    margin-bottom: 10px;
+    color: #4a3427;
+}
+
+section {
+    max-width: 1100px;
+
+    margin: 0 auto 24px;
+    padding: 24px;
+
+    background-color: #ffffff;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+hr {
+    display: none;
+}
+
+/* =========================
+   Formulário
+========================= */
+
+#formLivro {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr) auto;
+
+    gap: 12px;
+}
+
+input {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    font-size: 16px;
+
+    border: 1px solid #c9c1b8;
+    border-radius: 8px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: #7a543c;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(122, 84, 60, 0.15);
+}
+
+/* =========================
+   Botões
+========================= */
+
+button {
+    padding: 12px 18px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    background-color: #7a543c;
+
+    border: none;
+    border-radius: 8px;
+
+    transition:
+        background-color 0.2s,
+        transform 0.2s;
+}
+
+button:hover {
+    background-color: #5e3f2d;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   Busca e filtros
+========================= */
+
+#campoBusca {
+    margin-bottom: 16px;
+}
+
+.botoes-filtro {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+/* =========================
+   Resumo
+========================= */
+
+#resumo {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 14px;
+}
+
+#resumo p {
+    padding: 18px;
+
+    text-align: center;
+
+    background-color: #f8f5ef;
+
+    border-left: 5px solid #7a543c;
+    border-radius: 8px;
+}
+
+/* =========================
+   Lista de livros
+========================= */
+
+#listaLivros {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+.livro-card {
+    padding: 20px;
+
+    background-color: #faf8f4;
+
+    border: 1px solid #ddd5cc;
+    border-radius: 10px;
+
+    box-shadow:
+        0 3px 8px
+        rgba(0, 0, 0, 0.06);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.livro-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 6px 14px
+        rgba(0, 0, 0, 0.12);
+}
+
+.livro-card p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.livro-disponivel {
+    border-top: 5px solid #3d8b5f;
+}
+
+.livro-emprestado {
+    border-top: 5px solid #b57b35;
+}
+
+.status-livro {
+    font-weight: bold;
+}
+
+.acoes-livro {
+    display: flex;
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.acoes-livro button {
+    flex: 1;
+}
+
+.btn-excluir {
+    background-color: #a33a3a;
+}
+
+.btn-excluir:hover {
+    background-color: #7d2929;
+}
+
+/* =========================
+   Responsividade
+========================= */
+
+@media (max-width: 900px) {
+    #formLivro {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    #listaLivros {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        padding: 20px 12px;
+        font-size: 26px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    #formLivro {
+        grid-template-columns: 1fr;
+    }
+
+    #formLivro button {
+        width: 100%;
+    }
+
+    #resumo {
+        grid-template-columns: 1fr;
+    }
+
+    #listaLivros {
+        grid-template-columns: 1fr;
+    }
+
+    .botoes-filtro {
+        flex-direction: column;
+    }
+
+    .botoes-filtro button {
+        width: 100%;
+    }
+
+    .acoes-livro {
+        flex-direction: column;
+    }
+
+    .acoes-livro button {
+        width: 100%;
+    }
+}

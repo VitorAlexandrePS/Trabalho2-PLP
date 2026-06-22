@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Sistema de Biblioteca</title>
 
     <link rel="stylesheet" href="style.css">
@@ -19,11 +20,26 @@
 
         <form id="formLivro">
 
-            <input type="text" id="titulo" placeholder="Título do livro" required>
+            <input
+                type="text"
+                id="titulo"
+                placeholder="Título do livro"
+                required
+            >
 
-            <input type="text" id="autor" placeholder="Autor" required>
+            <input
+                type="text"
+                id="autor"
+                placeholder="Autor"
+                required
+            >
 
-            <input type="text" id="isbn" placeholder="ISBN" required>
+            <input
+                type="text"
+                id="isbn"
+                placeholder="ISBN"
+                required
+            >
 
             <button type="submit">
                 Cadastrar
@@ -34,21 +50,31 @@
 
     <hr>
 
-    <!-- Filtros -->
+    <!-- Filtros e Busca -->
     <section>
-        <h2>Filtros</h2>
+        <h2>Buscar e filtrar livros</h2>
 
-        <button id="btnTodos">
-            Todos
-        </button>
+        <input
+            type="text"
+            id="campoBusca"
+            placeholder="Buscar por título, autor ou ISBN"
+        >
 
-        <button id="btnDisponiveis">
-            Disponíveis
-        </button>
+        <div class="botoes-filtro">
 
-        <button id="btnEmprestados">
-            Emprestados
-        </button>
+            <button id="btnTodos" type="button">
+                Todos
+            </button>
+
+            <button id="btnDisponiveis" type="button">
+                Disponíveis
+            </button>
+
+            <button id="btnEmprestados" type="button">
+                Emprestados
+            </button>
+
+        </div>
     </section>
 
     <hr>
@@ -68,9 +94,7 @@
     <section>
         <h2>Livros</h2>
 
-        <div id="listaLivros">
-
-        </div>
+        <div id="listaLivros"></div>
     </section>
 
     <script src="script.js"></script>
