@@ -3,11 +3,11 @@
 // =========================
 
 class Livro {
-    constructor(titulo, autor, isbn) {
+    constructor(titulo, autor, isbn, emprestado = false) {
         this.titulo = titulo;
         this.autor = autor;
         this.isbn = isbn;
-        this.emprestado = false;
+        this.emprestado = emprestado;
     }
 
     emprestar() {
@@ -22,21 +22,29 @@ class Livro {
 class Biblioteca {
     constructor() {
         this.livros = [];
+        this.carregarLivros();
     }
 
     cadastrarLivro(titulo, autor, isbn) {
         const livro = new Livro(titulo, autor, isbn);
+
         this.livros.push(livro);
+
+        this.salvarLivros();
     }
 
     buscarLivro(isbn) {
-        return this.livros.find((livro) => livro.isbn === isbn);
+        return this.livros.find(
+            (livro) => livro.isbn === isbn
+        );
     }
 
     removerLivro(isbn) {
         this.livros = this.livros.filter(
             (livro) => livro.isbn !== isbn
         );
+
+        this.salvarLivros();
     }
 
     emprestarLivro(isbn) {
@@ -44,6 +52,8 @@ class Biblioteca {
 
         if (livro && !livro.emprestado) {
             livro.emprestar();
+
+            this.salvarLivros();
         }
     }
 
@@ -52,7 +62,39 @@ class Biblioteca {
 
         if (livro && livro.emprestado) {
             livro.devolver();
+
+            this.salvarLivros();
         }
+    }
+
+    salvarLivros() {
+        const livrosEmTexto = JSON.stringify(this.livros);
+
+        localStorage.setItem(
+            "livrosBiblioteca",
+            livrosEmTexto
+        );
+    }
+
+    carregarLivros() {
+        const livrosSalvos = localStorage.getItem(
+            "livrosBiblioteca"
+        );
+
+        if (!livrosSalvos) {
+            return;
+        }
+
+        const livrosConvertidos = JSON.parse(livrosSalvos);
+
+        this.livros = livrosConvertidos.map((livro) => {
+            return new Livro(
+                livro.titulo,
+                livro.autor,
+                livro.isbn,
+                livro.emprestado
+            );
+        });
     }
 
     // Programação Funcional: filter()
